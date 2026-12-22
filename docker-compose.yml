@@ -1,0 +1,67 @@
+name: reelforge
+x-studio: &studio
+  build: .
+  image: reelforge-local:1
+  init: true
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://studio:${POSTGRES_PASSWORD:?Run python scripts/configure.py first}@db:5432/studio
+    REDIS_URL: redis://cache:6379/0
+    STORAGE: /app/storage
+  volumes:
+    - media:/app/storage
+    - models:/cache
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,nosuid,size=1g"]
+  depends_on:
+    db: {condition: service_healthy}
+    cache: {condition: service_healthy}
+services:
+  api:
+    <<: *studio
+    mem_limit: 2g
+    pids_limit: 192
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/config')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  worker:
+    <<: *studio
+    command: ["python","-m","workers.run"]
+    cpus: 4
+    mem_limit: 6g
+    pids_limit: 384
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_DB: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U studio -d studio"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server","--maxmemory","128mb","--maxmemory-policy","allkeys-lru"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  gateway:
+    image: nginx:alpine
+    ports: ["127.0.0.1:8000:80"]
+    depends_on:
+      api: {condition: service_healthy}
+    volumes: ["./scripts/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+volumes:
+  media:
+  dbdata:
+  models:

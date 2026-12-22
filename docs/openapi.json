@@ -1,0 +1,2927 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ReelForge Studio",
+    "description": "Use the browser session cookie. In local mode, first POST /api/local. Keep X-ReelForge set to 1 on writes.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/local": {
+      "post": {
+        "summary": "Local",
+        "operationId": "local_api_local_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/auth/{action}": {
+      "post": {
+        "summary": "Account",
+        "operationId": "account_api_auth__action__post",
+        "parameters": [
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Action"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/confirm/{kind}": {
+      "post": {
+        "summary": "Confirm",
+        "operationId": "confirm_api_confirm__kind__post",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "X"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/google": {
+      "get": {
+        "summary": "Google",
+        "operationId": "google_api_google_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/google/callback": {
+      "get": {
+        "summary": "Callback",
+        "operationId": "callback_api_google_callback_get",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "State"
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "Logout",
+        "operationId": "logout_api_logout_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/me": {
+      "delete": {
+        "summary": "Remove Me",
+        "operationId": "remove_me_api_me_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Preferences",
+        "operationId": "preferences_api_me_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "X"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/support": {
+      "post": {
+        "summary": "Support",
+        "operationId": "support_api_support_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "X"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/notices": {
+      "post": {
+        "summary": "Read",
+        "operationId": "read_api_notices_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/admin": {
+      "get": {
+        "summary": "Dashboard",
+        "operationId": "dashboard_api_admin_get",
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/{action}": {
+      "post": {
+        "summary": "Manage",
+        "operationId": "manage_api_admin__action__post",
+        "parameters": [
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Action"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "X"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/billing/plan/{plan}": {
+      "post": {
+        "summary": "Plan",
+        "operationId": "plan_api_billing_plan__plan__post",
+        "parameters": [
+          {
+            "name": "plan",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/billing/webhook": {
+      "post": {
+        "summary": "Webhook",
+        "operationId": "webhook_api_billing_webhook_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/file/{pid}/{f}": {
+      "get": {
+        "summary": "File",
+        "operationId": "file_api_file__pid___f__get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "f",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "F"
+            }
+          },
+          {
+            "name": "expiry",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Expiry"
+            }
+          },
+          {
+            "name": "sig",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sig"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Download"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/config": {
+      "get": {
+        "summary": "Config",
+        "operationId": "config_api_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "summary": "Stream",
+        "operationId": "stream_api_events_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/state": {
+      "get": {
+        "summary": "State",
+        "operationId": "state_api_state_get",
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 150,
+              "minimum": 1,
+              "default": 60,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/samples/{n}": {
+      "post": {
+        "summary": "Example",
+        "operationId": "example_api_samples__n__post",
+        "parameters": [
+          {
+            "name": "n",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "N"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Options"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/import": {
+      "post": {
+        "summary": "Link",
+        "operationId": "link_api_import_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_link_api_import_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/uploads": {
+      "post": {
+        "summary": "Upload",
+        "operationId": "upload_api_uploads_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Upload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/uploads/{pid}": {
+      "put": {
+        "summary": "Chunk",
+        "operationId": "chunk_api_uploads__pid__put",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/uploads/{pid}/complete": {
+      "post": {
+        "summary": "Complete",
+        "operationId": "complete_api_uploads__pid__complete_post",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{pid}": {
+      "get": {
+        "summary": "Get Project",
+        "operationId": "get_project_api_projects__pid__get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Rename",
+        "operationId": "rename_api_projects__pid__patch",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "X"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete",
+        "operationId": "delete_api_projects__pid__delete",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{pid}/generate": {
+      "post": {
+        "summary": "Again",
+        "operationId": "again_api_projects__pid__generate_post",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Options"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clips/{cid}": {
+      "get": {
+        "summary": "Get Clip",
+        "operationId": "get_clip_api_clips__cid__get",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Save",
+        "operationId": "save_api_clips__cid__put",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cid"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Edit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove Clip",
+        "operationId": "remove_clip_api_clips__cid__delete",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cid"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clips/{cid}/preview": {
+      "post": {
+        "summary": "Preview",
+        "operationId": "preview_api_clips__cid__preview_post",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cid"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clips/{cid}/captions/{fmt}": {
+      "get": {
+        "summary": "Captions",
+        "operationId": "captions_api_clips__cid__captions__fmt__get",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cid"
+            }
+          },
+          {
+            "name": "fmt",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Fmt"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clips/{cid}/translate": {
+      "post": {
+        "summary": "Translate",
+        "operationId": "translate_api_clips__cid__translate_post",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cid"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "X"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clips/{cid}/copy": {
+      "post": {
+        "summary": "Social",
+        "operationId": "social_api_clips__cid__copy_post",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cid"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Variant"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/render": {
+      "post": {
+        "summary": "Render",
+        "operationId": "render_api_render_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Batch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/jobs/{j}/{action}": {
+      "post": {
+        "summary": "Change Job",
+        "operationId": "change_job_api_jobs__j___action__post",
+        "parameters": [
+          {
+            "name": "j",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "J"
+            }
+          },
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Action"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/archive": {
+      "get": {
+        "summary": "Archive",
+        "operationId": "archive_api_archive_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Pid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assets/{kind}": {
+      "post": {
+        "summary": "Add Asset",
+        "operationId": "add_asset_api_assets__kind__post",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_add_asset_api_assets__kind__post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assets/{i}": {
+      "delete": {
+        "summary": "Del Asset",
+        "operationId": "del_asset_api_assets__i__delete",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/kits": {
+      "post": {
+        "summary": "Kit",
+        "operationId": "kit_api_kits_post",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "I"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Kit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/kits/{i}": {
+      "delete": {
+        "summary": "Del Kit",
+        "operationId": "del_kit_api_kits__i__delete",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          },
+          {
+            "name": "X-ReelForge",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Batch": {
+        "properties": {
+          "resolution": {
+            "type": "integer",
+            "enum": [
+              480,
+              720,
+              1080,
+              1440,
+              2160
+            ],
+            "title": "Resolution",
+            "default": 1080
+          },
+          "fps": {
+            "type": "integer",
+            "enum": [
+              24,
+              25,
+              30,
+              50,
+              60
+            ],
+            "title": "Fps",
+            "default": 30
+          },
+          "codec": {
+            "type": "string",
+            "enum": [
+              "H264",
+              "HEVC",
+              "VP9"
+            ],
+            "title": "Codec",
+            "default": "H264"
+          },
+          "bitrate": {
+            "type": "number",
+            "maximum": 150.0,
+            "minimum": 0.0,
+            "title": "Bitrate",
+            "default": 0
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Balanced",
+              "High"
+            ],
+            "title": "Quality",
+            "default": "Balanced"
+          },
+          "ids": {
+            "items": {
+              "type": "string",
+              "pattern": "^(?:[a-f0-9]{32})?$"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "Batch"
+      },
+      "Body_add_asset_api_assets__kind__post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_add_asset_api_assets__kind__post"
+      },
+      "Body_link_api_import_post": {
+        "properties": {
+          "x": {
+            "$ref": "#/components/schemas/Options"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "url"
+        ],
+        "title": "Body_link_api_import_post"
+      },
+      "Credentials": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Email"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Name",
+            "default": "Creator"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Password",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "Credentials"
+      },
+      "Cue": {
+        "properties": {
+          "a": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "A"
+          },
+          "b": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "B"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Source",
+            "default": ""
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 600,
+            "title": "Text"
+          },
+          "words": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array",
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "type": "array",
+            "maxItems": 150,
+            "title": "Words",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "text"
+        ],
+        "title": "Cue"
+      },
+      "Edit": {
+        "properties": {
+          "duration": {
+            "type": "number",
+            "maximum": 600.0,
+            "minimum": 0.0,
+            "title": "Duration",
+            "default": 0
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Count",
+            "default": 0
+          },
+          "ratio": {
+            "type": "string",
+            "pattern": "^\\d{1,4}:\\d{1,4}$",
+            "title": "Ratio",
+            "default": "9:16"
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "track",
+              "manual",
+              "blur",
+              "split",
+              "gaming"
+            ],
+            "title": "Layout",
+            "default": "track"
+          },
+          "lang": {
+            "type": "string",
+            "pattern": "^(auto|off|[a-z]{2,3})$",
+            "title": "Lang",
+            "default": "auto"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 48,
+            "title": "Category",
+            "default": "Auto"
+          },
+          "kit": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Kit",
+            "default": ""
+          },
+          "silence": {
+            "type": "boolean",
+            "title": "Silence",
+            "default": false
+          },
+          "fillers": {
+            "type": "boolean",
+            "title": "Fillers",
+            "default": false
+          },
+          "full": {
+            "type": "boolean",
+            "title": "Full",
+            "default": false
+          },
+          "template": {
+            "type": "integer",
+            "exclusiveMaximum": 16.0,
+            "minimum": 0.0,
+            "title": "Template",
+            "default": 0
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "type": "array",
+            "maxItems": 120,
+            "minItems": 1,
+            "title": "Parts"
+          },
+          "cues": {
+            "items": {
+              "$ref": "#/components/schemas/Cue"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "title": "Cues",
+            "default": []
+          },
+          "style": {
+            "$ref": "#/components/schemas/Style",
+            "default": {
+              "template": 0,
+              "font": "DejaVu Sans",
+              "fontFile": "",
+              "color": "#ffffff",
+              "accent": "#c5ff32",
+              "bg": "#19152a",
+              "box": false,
+              "shadow": 2,
+              "outline": 3,
+              "size": 56,
+              "x": 50.0,
+              "y": 73.0,
+              "animation": "karaoke",
+              "upper": false,
+              "keyword": ""
+            }
+          },
+          "captions": {
+            "type": "boolean",
+            "title": "Captions",
+            "default": true
+          },
+          "overlay": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Overlay",
+            "default": ""
+          },
+          "textY": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Texty",
+            "default": 20
+          },
+          "textX": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Textx",
+            "default": 50
+          },
+          "textFrom": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Textfrom",
+            "default": 0
+          },
+          "textTo": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Textto",
+            "default": 0
+          },
+          "textColor": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$",
+            "title": "Textcolor",
+            "default": "#ffffff"
+          },
+          "logo": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Logo",
+            "default": ""
+          },
+          "logoX": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Logox",
+            "default": 82
+          },
+          "logoY": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Logoy",
+            "default": 7
+          },
+          "logoSize": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": 3.0,
+            "title": "Logosize",
+            "default": 14
+          },
+          "music": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Music",
+            "default": ""
+          },
+          "musicVolume": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Musicvolume",
+            "default": 0.2
+          },
+          "volume": {
+            "type": "number",
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Volume",
+            "default": 1
+          },
+          "duck": {
+            "type": "boolean",
+            "title": "Duck",
+            "default": false
+          },
+          "enhance": {
+            "type": "boolean",
+            "title": "Enhance",
+            "default": false
+          },
+          "denoise": {
+            "type": "boolean",
+            "title": "Denoise",
+            "default": false
+          },
+          "normalize": {
+            "type": "boolean",
+            "title": "Normalize",
+            "default": false
+          },
+          "fade": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Fade",
+            "default": 0
+          },
+          "transition": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "fade",
+              "white"
+            ],
+            "title": "Transition",
+            "default": "cut"
+          },
+          "rotate": {
+            "type": "integer",
+            "enum": [
+              0,
+              90,
+              180,
+              270
+            ],
+            "title": "Rotate",
+            "default": 0
+          },
+          "zoom": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Zoom",
+            "default": 1
+          },
+          "autoZoom": {
+            "type": "boolean",
+            "title": "Autozoom",
+            "default": false
+          },
+          "speed": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": 0.5,
+            "title": "Speed",
+            "default": 1
+          },
+          "x": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "X",
+            "default": 50
+          },
+          "y": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Y",
+            "default": 50
+          },
+          "keys": {
+            "items": {
+              "$ref": "#/components/schemas/Key"
+            },
+            "type": "array",
+            "maxItems": 120,
+            "title": "Keys",
+            "default": []
+          },
+          "brightness": {
+            "type": "number",
+            "maximum": 0.5,
+            "minimum": -0.5,
+            "title": "Brightness",
+            "default": 0
+          },
+          "contrast": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": 0.2,
+            "title": "Contrast",
+            "default": 1
+          },
+          "saturation": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Saturation",
+            "default": 1
+          },
+          "autoColor": {
+            "type": "boolean",
+            "title": "Autocolor",
+            "default": false
+          },
+          "social": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 16,
+            "title": "Social",
+            "default": {}
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "parts"
+        ],
+        "title": "Edit"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Key": {
+        "properties": {
+          "t": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "T"
+          },
+          "x": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Y",
+            "default": 50
+          }
+        },
+        "type": "object",
+        "required": [
+          "t",
+          "x"
+        ],
+        "title": "Key"
+      },
+      "Kit": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 70,
+            "minLength": 1,
+            "title": "Name",
+            "default": "New brand"
+          },
+          "logo": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Logo",
+            "default": ""
+          },
+          "intro": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Intro",
+            "default": ""
+          },
+          "outro": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Outro",
+            "default": ""
+          },
+          "style": {
+            "$ref": "#/components/schemas/Style",
+            "default": {
+              "template": 0,
+              "font": "DejaVu Sans",
+              "fontFile": "",
+              "color": "#ffffff",
+              "accent": "#c5ff32",
+              "bg": "#19152a",
+              "box": false,
+              "shadow": 2,
+              "outline": 3,
+              "size": 56,
+              "x": 50.0,
+              "y": 73.0,
+              "animation": "karaoke",
+              "upper": false,
+              "keyword": ""
+            }
+          },
+          "watermark": {
+            "type": "boolean",
+            "title": "Watermark",
+            "default": true
+          },
+          "transition": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "fade",
+              "white"
+            ],
+            "title": "Transition",
+            "default": "cut"
+          }
+        },
+        "type": "object",
+        "title": "Kit"
+      },
+      "Options": {
+        "properties": {
+          "duration": {
+            "type": "number",
+            "maximum": 600.0,
+            "minimum": 0.0,
+            "title": "Duration",
+            "default": 0
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Count",
+            "default": 0
+          },
+          "ratio": {
+            "type": "string",
+            "pattern": "^\\d{1,4}:\\d{1,4}$",
+            "title": "Ratio",
+            "default": "9:16"
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "track",
+              "manual",
+              "blur",
+              "split",
+              "gaming"
+            ],
+            "title": "Layout",
+            "default": "track"
+          },
+          "lang": {
+            "type": "string",
+            "pattern": "^(auto|off|[a-z]{2,3})$",
+            "title": "Lang",
+            "default": "auto"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 48,
+            "title": "Category",
+            "default": "Auto"
+          },
+          "kit": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Kit",
+            "default": ""
+          },
+          "silence": {
+            "type": "boolean",
+            "title": "Silence",
+            "default": false
+          },
+          "fillers": {
+            "type": "boolean",
+            "title": "Fillers",
+            "default": false
+          },
+          "full": {
+            "type": "boolean",
+            "title": "Full",
+            "default": false
+          },
+          "template": {
+            "type": "integer",
+            "exclusiveMaximum": 16.0,
+            "minimum": 0.0,
+            "title": "Template",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "Options"
+      },
+      "Part": {
+        "properties": {
+          "a": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "A"
+          },
+          "b": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "B"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Source",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "a",
+          "b"
+        ],
+        "title": "Part"
+      },
+      "Style": {
+        "properties": {
+          "template": {
+            "type": "integer",
+            "exclusiveMaximum": 16.0,
+            "minimum": 0.0,
+            "title": "Template",
+            "default": 0
+          },
+          "font": {
+            "type": "string",
+            "pattern": "^[\\w -]{1,60}$",
+            "title": "Font",
+            "default": "DejaVu Sans"
+          },
+          "fontFile": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Fontfile",
+            "default": ""
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$",
+            "title": "Color",
+            "default": "#ffffff"
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$",
+            "title": "Accent",
+            "default": "#c5ff32"
+          },
+          "bg": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$",
+            "title": "Bg",
+            "default": "#19152a"
+          },
+          "box": {
+            "type": "boolean",
+            "title": "Box",
+            "default": false
+          },
+          "shadow": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 0.0,
+            "title": "Shadow",
+            "default": 2
+          },
+          "outline": {
+            "type": "integer",
+            "maximum": 14.0,
+            "minimum": 0.0,
+            "title": "Outline",
+            "default": 3
+          },
+          "size": {
+            "type": "integer",
+            "maximum": 156.0,
+            "minimum": 12.0,
+            "title": "Size",
+            "default": 56
+          },
+          "x": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "X",
+            "default": 50
+          },
+          "y": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Y",
+            "default": 73
+          },
+          "animation": {
+            "type": "string",
+            "enum": [
+              "still",
+              "pop",
+              "karaoke",
+              "words"
+            ],
+            "title": "Animation",
+            "default": "karaoke"
+          },
+          "upper": {
+            "type": "boolean",
+            "title": "Upper",
+            "default": false
+          },
+          "keyword": {
+            "type": "string",
+            "title": "Keyword",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "Style"
+      },
+      "Upload": {
+        "properties": {
+          "duration": {
+            "type": "number",
+            "maximum": 600.0,
+            "minimum": 0.0,
+            "title": "Duration",
+            "default": 0
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Count",
+            "default": 0
+          },
+          "ratio": {
+            "type": "string",
+            "pattern": "^\\d{1,4}:\\d{1,4}$",
+            "title": "Ratio",
+            "default": "9:16"
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "track",
+              "manual",
+              "blur",
+              "split",
+              "gaming"
+            ],
+            "title": "Layout",
+            "default": "track"
+          },
+          "lang": {
+            "type": "string",
+            "pattern": "^(auto|off|[a-z]{2,3})$",
+            "title": "Lang",
+            "default": "auto"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 48,
+            "title": "Category",
+            "default": "Auto"
+          },
+          "kit": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Kit",
+            "default": ""
+          },
+          "silence": {
+            "type": "boolean",
+            "title": "Silence",
+            "default": false
+          },
+          "fillers": {
+            "type": "boolean",
+            "title": "Fillers",
+            "default": false
+          },
+          "full": {
+            "type": "boolean",
+            "title": "Full",
+            "default": false
+          },
+          "template": {
+            "type": "integer",
+            "exclusiveMaximum": 16.0,
+            "minimum": 0.0,
+            "title": "Template",
+            "default": 0
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Filename"
+          },
+          "fingerprint": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Fingerprint",
+            "default": ""
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "size"
+        ],
+        "title": "Upload"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

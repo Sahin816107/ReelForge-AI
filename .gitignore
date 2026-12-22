@@ -1,0 +1,10 @@
+.env
+storage/*
+!storage/.keep
+node_modules/
+.venv/
+.tools/
+__pycache__/
+.ruff_cache/
+*.pyc
+*.log
